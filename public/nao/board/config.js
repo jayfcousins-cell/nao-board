@@ -9,7 +9,6 @@
  *          browser, so only the worker can open it. Starting your own? See README, "Start your own".
  */
 window.NAO_CONFIG = {
-  mode: 'repo',
   data: 'jayfcousins-cell/nao-board-data',
   file: 'board.json',
   code: 'jayfcousins-cell/nao-board',

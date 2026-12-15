@@ -25,7 +25,7 @@ var ce=console.error;console.error=function(){L.push('console.error: '+[].slice.
 document.addEventListener('DOMContentLoaded',put);})();</script>`;
 
 function start(opts) {
-  const gh = fakeGitHub(opts.data, { login: opts.login });
+  const gh = fakeGitHub(opts.data, { login: opts.login, refuse: opts.refuse });
   const signIn = opts.signedOut ? '' : `<script>try{localStorage.setItem('nao_gh_token','test-token-not-real');
 localStorage.setItem('nao_gh_label',${JSON.stringify(opts.label || 'Simon')});localStorage.setItem('nao_board_key','repo');}catch(e){}</script>`;
   const server = http.createServer((req, res) => {

@@ -9,8 +9,6 @@
 <title>NAOMS Process Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <link rel="stylesheet" href="css/board.css">
 <!-- Agnesiv skin (Agnes Friedrich, Solarpunk NOW). ?skin=plain switches it off and remembers. -->
 <script src="js/skin.js"></script>
@@ -24,40 +22,15 @@
  <div class="top">
    <h1>NAOMS Process Dashboard</h1>
    <span class="spacer"></span>
-   <button id="circlebtn" type="button" class="signinbtn in" hidden>Trusted people</button>
    <button id="signin" type="button" class="signinbtn">Sign in</button>
  </div>
 
- <!-- Signed out, or signed in with an account that is not on the team list, this is the
-      whole page. Nothing else is filled in until the server has said yes. -->
+ <!-- Signed out, or refused by GitHub, this is the whole page: repo-mode.js draws the GitHub
+      sign-in here. Nothing else is filled in until GitHub has said yes. -->
  <section id="gate" class="gate-box">
    <h2>This board is for the NAO team</h2>
-   <p id="gatemsg">Open your own link, the one Jay sent you, and you are in. It works on any device, as often as you like.</p>
-   <details class="wvnote"><summary>Other ways in</summary>
-   <div id="wvform">
-     <p><label>Name<br><input id="wv-n" class="wvin" autocomplete="username" autocapitalize="none"></label></p>
-     <p><label>Account code<br><input id="wv-c" class="wvin" autocomplete="current-password" autocapitalize="none" spellcheck="false"></label></p>
-     <p><button type="button" class="go" id="wv-go">Sign in with Weave</button> <span id="wv-e" class="wvnote"></span></p>
-   </div>
-   <p class="wvnote">Or <button type="button" class="linkish" id="gatesignin">sign in with Google</button></p>
-   </details>
+   <p id="gatemsg"></p>
  </section>
- <dialog id="circle" class="circlebox">
-   <h2>Your trusted people</h2>
-   <p class="wvnote">If you lose every device, the people you mark trusted bring you back. Only you see this list, and nobody is told they are on it until you ask them.</p>
-   <div id="circlelist"></div>
-   <p id="circlenote" class="wvnote"></p>
-   <div id="mycode" hidden>
-     <h2 style="margin-top:18px">Your account code</h2>
-     <p class="wvnote">Signs you in on another phone or computer. Keep it in your password manager.</p>
-     <p><span id="mycodev" style="font:600 16px ui-monospace,Menlo,monospace;word-break:break-all"></span> <button type="button" class="linkish" id="mycodecopy">copy</button></p>
-   </div>
-   <h2 style="margin-top:18px">Invite someone</h2>
-   <p class="wvnote">Their link joins them in one tap. You become their first trusted person, so you can bring them back if they lose their devices.</p>
-   <p><input id="inv-n" class="wvin" placeholder="Their first name, e.g. alex" autocapitalize="none"> <button type="button" class="go" id="inv-go">Make their link</button></p>
-   <p id="inv-out" class="wvnote" style="word-break:break-all"></p>
-   <p><button type="button" class="go" id="circleclose">Done</button></p>
- </dialog>
 
  <!-- Jay, 3 Dec: "I don't understand the tasks and many are not the same size (big rock vs
       sand)." One task at a time: size it, say it plainly, split a rock, hand it on, close it.

@@ -97,10 +97,6 @@ function whoAmIHere(){
   return ME;
 }
 
-/* The Weave board read outreach numbers from its funding register. NAO has none, so the
-   rail shows the Done scoreboard and the repo line only. */
-var OUTREACH=null, OUTREACH_ERR='';
-function loadDash(){}
 
 
 var view='board', who='*', priAll=false;

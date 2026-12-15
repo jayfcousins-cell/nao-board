@@ -1,8 +1,7 @@
 /* The gate before sign-in, and the board's fixed structure: people, groups, columns, dates. */
 /* ---- the gate ----
-   Nothing on this board shows until the server has accepted the sign-in. The tasks are not in
-   this file at all; they come from /api/nao-board, which answers only the team list. */
-function wvFixVaultLinks(){}      /* the Weave board repointed Obsidian links; there are none here */
+   Nothing on this board shows until GitHub has accepted the sign-in. The tasks are not in
+   this page at all; they come from the data repo, which only the team can read. */
 function naoForget(){
   /* Signing out leaves nothing of the board behind in this browser. */
   try{ ["nao.board.v1","nao.phases.v1","nao.triage.v1","nao.board.me"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
@@ -19,12 +18,6 @@ function naoOpen(){
   if(gate) gate.hidden=true;
   if(app) app.hidden=false;
 }
-document.addEventListener("click",function(e){
-  if(e.target.closest && e.target.closest("#gatesignin")){
-    if(WV.user){ firebase.auth().signOut().then(function(){ naoForget(); location.reload(); }); return; }
-    wvSignIn();
-  }
-});
 
 /* Structure only. No task, note or transcript text is baked into this page: every task
    arrives from /api/nao-board, and only after a sign-in the server accepts. */
