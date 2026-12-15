@@ -1,0 +1,16 @@
+name: Check the board
+# On every pull request, and every push to main: the worker against made-up data, the page's
+# saving, the recorders, and the page itself in headless Chrome. No keys, no network.
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test

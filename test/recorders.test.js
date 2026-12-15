@@ -1,8 +1,8 @@
 // recorders.test.js - checks nao-recorders.js with fake deliveries and an in-memory Firestore.
-// Run: node ~/nao-board-staging/test/recorders.test.js   (no network, no real keys)
+// Run: node --test test/   (no network, no real keys)
 const crypto = require('crypto');
 const assert = require('assert');
-const REC = require('C:/Users/thatc/canopy-mycelial/functions/agents/nao-recorders.js');
+const REC = require('../functions/agents/nao-recorders.js');
 
 /* ---- a tiny Firestore ---- */
 const INC = n => ({ __inc: n }), UNION = (...a) => ({ __union: a }), DEL = () => ({ __del: 1 });

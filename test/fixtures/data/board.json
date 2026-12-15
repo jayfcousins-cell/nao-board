@@ -1,0 +1,107 @@
+{
+ "note": "Made-up example data. Copy this to board.json in your own private data repo.",
+ "tasks": {
+  "d1": {
+   "id": "d1",
+   "t": "Write what this board is for, in one line",
+   "m": "So anyone opening it knows in a glance.",
+   "owner": "Jay",
+   "owners": [
+    "Jay"
+   ],
+   "ownerRaw": "",
+   "track": "opening",
+   "kind": "needed",
+   "chip": "",
+   "source": "human",
+   "done": false,
+   "date": "2026-12-15",
+   "start": "2026-12-15",
+   "end": "",
+   "notes": [],
+   "tools": [],
+   "added": true,
+   "addedBy": "Jay",
+   "createdAt": "2026-12-15",
+   "by": "Jay",
+   "at": "2026-12-15"
+  },
+  "d2": {
+   "id": "d2",
+   "t": "Try an inbox view for new tasks",
+   "m": "People check a task before it goes on the board.",
+   "owner": "unassigned",
+   "owners": [],
+   "ownerRaw": "",
+   "track": "opening",
+   "kind": "needed",
+   "chip": "",
+   "source": "human",
+   "done": false,
+   "date": "2026-12-15",
+   "start": "2026-12-15",
+   "end": "",
+   "notes": [],
+   "tools": [],
+   "added": true,
+   "addedBy": "Jay",
+   "createdAt": "2026-12-15",
+   "by": "Jay",
+   "at": "2026-12-15",
+   "triage": true
+  },
+  "d3": {
+   "id": "d3",
+   "t": "Pick the three views people use most",
+   "m": "Ask the team, keep those, fold the rest away.",
+   "owner": "Jay",
+   "owners": [
+    "Jay"
+   ],
+   "ownerRaw": "",
+   "track": "opening",
+   "kind": "needed",
+   "chip": "",
+   "source": "human",
+   "done": true,
+   "date": "2026-12-15",
+   "start": "2026-12-15",
+   "end": "",
+   "notes": [],
+   "tools": [],
+   "added": true,
+   "addedBy": "Jay",
+   "createdAt": "2026-12-15",
+   "by": "Jay",
+   "at": "2026-12-15"
+  }
+ },
+ "phases": {
+  "chrysalis": {
+   "id": "chrysalis",
+   "end": "2027-01-05",
+   "start": "2026-11-30",
+   "add": [],
+   "drop": [],
+   "at": "2026-12-15",
+   "by": "Jay",
+   "name": "First season",
+   "what": "An example phase."
+  }
+ },
+ "triage": {},
+ "decisions": {
+  "q1": {
+   "id": "q1",
+   "q": "Do we keep three calls a week?",
+   "status": "open",
+   "who": [],
+   "addedBy": "Jay",
+   "by": "Jay",
+   "at": "2026-12-15"
+  }
+ },
+ "away": {},
+ "tracks": {},
+ "intake": []
+}

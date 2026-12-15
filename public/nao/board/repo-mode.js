@@ -12,7 +12,8 @@
 (function () {
   var C = window.NAO_CONFIG || {};
   if (C.mode !== 'repo') return;
-  var GH = 'https://api.github.com', TK = 'nao_gh_token', LB = 'nao_gh_label';
+  // C.api is set only by the local preview and the tests (test/serve.js), to a stand-in for GitHub.
+  var GH = C.api || 'https://api.github.com', TK = 'nao_gh_token', LB = 'nao_gh_label';
   var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
   // Signed out through the page's own button (it removes its key): forget the token too.
   if (!ls('nao_board_key')) { ls(TK, null); ls(LB, null); }

@@ -63,7 +63,9 @@ Transcripts under "Suggested by Claude" until somebody on the team says it is a 
   `repo-mode.js`, which plays the server's part inside the browser.
 - `worker/`: the half-hourly worker, its stand-in database (`store.js`), and `suggest.js`.
 - `functions/agents/`: the board's original server code. The worker runs it as it is.
-- `test/`: a local preview and checks.
+- `test/`: checks and a local preview, all on made-up data (`test/fixtures/`), with no keys and no
+  network. `npm test` runs them (they run on every pull request too); `npm run preview` opens the
+  board on http://localhost:8765/ against a stand-in for GitHub, signed in as Simon.
 
 ## Licence
 
