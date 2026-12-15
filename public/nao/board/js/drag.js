@@ -1,3 +1,4 @@
+/* Dragging a phase on the plan to move its dates. */
 /* ---------------------------------------------------------------------------------------
    Drag the plan.
 

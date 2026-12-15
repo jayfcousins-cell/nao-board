@@ -1,3 +1,4 @@
+/* The shared store: reading the board, saving each change, holding and retrying failed saves. */
 /* ---------------- the shared store ----------------
    Sign in once and every page on
    this site can write. Without it the board still works, but only for you, and it says so. */

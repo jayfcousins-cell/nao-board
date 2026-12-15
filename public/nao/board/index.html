@@ -221,6 +221,8 @@
  </div></div>
 
 </div>
+<!-- The board's code, in load order. These are plain scripts sharing one global scope (no build step):
+     a file may use what an earlier file defined while it loads, and anything at all once the page has loaded. -->
 <script src="js/auth.js"></script>
 <script src="js/insights.js"></script>
 <script src="js/setup.js"></script>

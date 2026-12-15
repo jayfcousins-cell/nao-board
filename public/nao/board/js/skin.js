@@ -1,3 +1,4 @@
+/* The Agnesiv skin, on unless ?skin=plain was chosen in this browser. */
 (function(){var s='agnesiv';try{var q=new URLSearchParams(location.search).get('skin');
  if(q==='plain'||q==='agnesiv')localStorage.setItem('nao-skin',q);if(localStorage.getItem('nao-skin')==='plain')s='plain';}catch(e){}
  if(s==='plain')return;document.documentElement.classList.add('skin-agnesiv');

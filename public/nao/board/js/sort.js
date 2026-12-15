@@ -1,3 +1,4 @@
+/* "Sort tasks with me": size each task (sand, pebble, rock) and split the big ones. */
 /* ---------------------------------------------------------------- Sort tasks with me
    Jay, 3 Dec: the tasks are not the same size, a big rock beside a grain of sand. Size rides
    on the estimate the cards already keep (est, in days), so nothing new is stored:
@@ -7,7 +8,6 @@ var GRAIN=[['sand',0.25,'Grain of sand','an hour or two, up to a day'],
            ['pebble',3,'Pebble','a few days, up to a week'],
            ['rock',14,'Big rock','weeks of work: best broken into pebbles']];
 function grainOf(t){ if(!t||!t.est) return ''; return t.est<=1?'sand':(t.est<=7?'pebble':'rock'); }
-function whoAmI(){ return (SHARED.on&&SHARED.actor)||ME||'somebody'; }
 var SORT={list:[], i:0, said:''};
 function sortList(){
   var scope=document.getElementById('so-scope').value, unsized=document.getElementById('so-unsized').checked;

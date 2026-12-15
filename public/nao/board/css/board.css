@@ -1,3 +1,4 @@
+/* The board's own styles (the Agnesiv skin on top of them is agnesiv.css). */
  :root{--paper:#FFF;--ink:#1A1A1A;--surface:#F5F5F5;--mist:#D4D4D4;--ghost:#E8E8E8;--text-2:#555;
        --spark:#E6FF00;--red:#8B0000;--amber:#C96A00;--green:#2D6A12;--blue:#2C5AA0;--plum:#6A4CA0;
        --head:'Inter Tight',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;}

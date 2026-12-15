@@ -1,3 +1,4 @@
+/* The "What the calls say", "Artifacts" and "Team time" tabs, and the cheat sheets. */
 /* ---- What the calls say, and Artifacts ----
    Read from the server past the same sign-in as the tasks, once per visit, when first opened. */
 (function(){

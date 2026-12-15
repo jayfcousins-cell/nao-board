@@ -1,3 +1,4 @@
+/* Adding a task (typed or spoken), "take me to that task", and "improve this board". */
 /* ---------------- add, including speech ---------------- */
 /* A task added with a bare title could not be found, because a bare title has no owner, no
    phase and no dates, so it can be neither a priority nor part of the plan.

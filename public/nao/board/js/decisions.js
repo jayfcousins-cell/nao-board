@@ -1,3 +1,4 @@
+/* Decisions: the questions to settle and where each stands. */
 /* ---- decisions ----
    The questions the team has to settle, and where each one stands. Kept on the server
    beside the tasks, so nothing about them is in this file. */

@@ -1,3 +1,4 @@
+/* The tabs along the top. */
 /* ---------------------------------------------------------------------------------------
    Tabs. Two panes: the plan, and the transcripts lane. The lane is drawn here from what the
    server sent, rather than fetched as a separate page, so nothing about it exists until the

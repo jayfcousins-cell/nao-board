@@ -1,3 +1,4 @@
+/* The gate before sign-in, and the board's fixed structure: people, groups, columns, dates. */
 /* ---- the gate ----
    Nothing on this board shows until the server has accepted the sign-in. The tasks are not in
    this file at all; they come from /api/nao-board, which answers only the team list. */

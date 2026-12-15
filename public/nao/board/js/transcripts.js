@@ -1,3 +1,4 @@
+/* The Transcripts tab: calls to harvest, suggested tasks, and keep/drop/evidence. */
 /* ---------------------------------------------------------------------------------------
    Transcripts to harvest.
 

@@ -1,3 +1,4 @@
+/* Start-up: what runs when a sign-in lands, and the note index for search. */
 /* Every part of this page wants to know when a sign-in lands, and each used to claim this
    by assignment, so the last one to load won and the others went quiet. Chain instead.
    loadDash belongs here: Google resolves a moment after the page does, and the outreach

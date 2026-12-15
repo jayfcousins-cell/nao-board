@@ -59,8 +59,10 @@ Transcripts under "Suggested by Claude" until somebody on the team says it is a 
 
 ## What is here
 
-- `public/nao/board/`: the page (`index.html`, one file), its look (`agnesiv.css`), `config.js`, and
-  `repo-mode.js`, which plays the server's part inside the browser.
+- `public/nao/board/`: the page. `index.html` is the layout and the list of what it loads; `js/` the
+  board's code in plain files, loaded in the order index.html lists them (no build step); `css/` its
+  styles, with the Agnesiv skin in `agnesiv.css`; `config.js` and `repo-mode.js`, which plays the
+  server's part inside the browser.
 - `worker/`: the half-hourly worker, its stand-in database (`store.js`), and `suggest.js`.
 - `functions/agents/`: the board's original server code. The worker runs it as it is.
 - `test/`: checks and a local preview, all on made-up data (`test/fixtures/`), with no keys and no

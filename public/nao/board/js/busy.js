@@ -1,3 +1,4 @@
+/* Anything that takes time shows at once that it is happening (Jay's rule). */
 (function(){
   var last=null, lastAt=0, open=0, shown=null;
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button,[role=checkbox],.mini,a.go');

@@ -1,3 +1,4 @@
+/* What a task is: owners, estimates, priorities, notes, phases, categories. */
 /* No copy of any task is kept in this browser. All that is kept is the list of ids this
    browser deleted, so a delete that did not reach the server is tried again. */
 function load(){}
@@ -85,6 +86,9 @@ function repoUrl(p){
   return 'https://github.com/treedeerheart/NAO_Shared/blob/main/'+
     String(p).split('/').map(encodeURIComponent).join('/');
 }
+/* Who is using the board, without asking. Drawing a task needs it, and the first draw runs
+   before sort.js has loaded, so it lives here. */
+function whoAmI(){ return (SHARED.on&&SHARED.actor)||ME||'somebody'; }
 function whoAmIHere(){
   if(SHARED.on && SHARED.actor) return SHARED.actor;
   if(ME) return ME;

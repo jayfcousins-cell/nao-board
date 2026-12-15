@@ -1,3 +1,4 @@
+/* Attaching notes and links, "waits on", and the board's event handlers. Ends with the first draw. */
 /* ---------------- attach and waits-on ---------------- */
 var attachFor=null, waitsFor=null;
 function openAttach(id){ attachFor=id; var t=taskById(id);

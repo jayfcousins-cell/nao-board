@@ -1,3 +1,4 @@
+/* Signing in: the pasted key, Google and Weave. On this board people sign in with GitHub (repo-mode.js). */
 /* ---- sign in ---- */
 var WV={user:null, key:''};
 try{ var qk=new URLSearchParams(location.search).get('key');

@@ -1,3 +1,4 @@
+/* The plan: one bar per phase, who is away, and the road ahead. */
 /* The plan view. One bar per phase, spanning the work inside it, filled to show how
    much is finished, with dashed arrows for the order the work has to happen in. */
 function phaseSpan(p){

@@ -1,3 +1,4 @@
+/* Drawing the board: what is new since you last looked, the cards, the columns, the connectors. */
 /* Which of Jay's three questions this task answers. First match wins, in the order that
    decides what to do next: something you cannot start is not first however urgent it looks. */
 function priState(t){
