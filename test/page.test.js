@@ -58,3 +58,23 @@ test('the board, signed out, asks for a GitHub token', { skip: !CHROME && 'no Ch
   assert.ok(!text(dom).includes('Write the launch story'), 'no task shows before sign-in');
   assert.strictEqual(s.gh.log.length, 0, 'nothing is asked of GitHub before sign-in');
 });
+
+test('a token GitHub no longer accepts: the reason, and the sign-in again', { skip: !CHROME && 'no Chrome found' }, async (t) => {
+  const w = makeWorld({ harvest: false });
+  const s = await start({ data: w.data, lockKey: w.lockKey, refuse: true });
+  t.after(async () => { await s.close(); w.cleanup(); });
+  const dom = await render(s.url);
+  const words = text(dom);
+  assert.deepStrictEqual(errorsIn(dom), []);
+  assert.match(words, /The board could not be opened: GitHub no longer accepts your token \(it may have expired\)/);
+  assert.match(words, /Sign in with GitHub/, 'the sign-in form is offered again');
+  assert.ok(!words.includes('Write the launch story'), 'no task shows');
+});
+
+test('nothing from Google, Firebase or Weave is loaded', { skip: !CHROME && 'no Chrome found' }, async (t) => {
+  const w = makeWorld({ harvest: false });
+  const s = await start({ data: w.data, lockKey: w.lockKey });
+  t.after(async () => { await s.close(); w.cleanup(); });
+  const dom = await render(s.url);
+  assert.ok(!/gstatic\.com|firebase|weave-trust/i.test(dom));
+});

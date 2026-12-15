@@ -11,7 +11,6 @@
  * knows the difference. */
 (function () {
   var C = window.NAO_CONFIG || {};
-  if (C.mode !== 'repo') return;
   // C.api is set only by the local preview and the tests (test/serve.js), to a stand-in for GitHub.
   var GH = C.api || 'https://api.github.com', TK = 'nao_gh_token', LB = 'nao_gh_label';
   var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
@@ -31,6 +30,7 @@
   async function load() {
     var r = await gh(FILE + '?t=' + Date.now());
     if (r.status === 404) throw Object.assign(new Error('Cannot find ' + (C.file || 'board.json') + ' in ' + C.data + ', or your GitHub sign-in cannot see it.'), { status: 404 });
+    if (r.status === 401) throw Object.assign(new Error('GitHub no longer accepts your token (it may have expired). Make a new one below.'), { status: 401 });
     if (!r.ok) throw Object.assign(new Error('GitHub said ' + r.status), { status: r.status });
     var j = await r.json(), text = j.content;
     if (!text && j.sha) { var b = await (await gh('/repos/' + C.data + '/git/blobs/' + j.sha)).json(); text = b.content; } // over 1 MB
@@ -276,7 +276,6 @@
   window.fetch = function (input, opts) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
     var u; try { u = new URL(url, location.href); } catch (e) { return fetch0(input, opts); }
-    if (u.origin === location.origin && /\/api\/weave-trust/.test(u.pathname)) return Promise.resolve(new Response('{}', { status: 404 }));
     if (u.origin !== location.origin || !/\/api\/nao-board$/.test(u.pathname)) return fetch0(input, opts);
     if (u.searchParams.get('part') === 'sheet') return sheet(u).catch(function () { return new Response('{}', { status: 502 }); });
     return serve(u, opts).catch(function (e) { return [e.status === 404 ? 404 : 502, { error: e.message }]; }).then(function (s) {
@@ -290,7 +289,7 @@
     var g = document.getElementById('gate');
     if (!g) return;
     var make = 'https://github.com/settings/tokens/new?scopes=repo&description=' + encodeURIComponent('NAO board');
-    g.innerHTML = '<h2>Sign in with GitHub</h2>' +
+    g.innerHTML = '<h2>Sign in with GitHub</h2><p id="gatemsg"></p>' +
       '<p>This board keeps its tasks in <b>' + C.data + '</b>. Anyone GitHub lets into that repo can use it.</p>' +
       '<p>1. <a href="' + make + '" target="_blank" rel="noopener">Make a GitHub token</a> (leave "repo" ticked, pick an expiry, press Generate).<br>2. Paste it here.</p>' +
       '<p><input id="gh-tok" class="wvin" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_..." style="width:100%"></p>' +

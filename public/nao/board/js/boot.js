@@ -1,20 +1,4 @@
-/* Start-up: what runs when a sign-in lands, and the note index for search. */
-/* Every part of this page wants to know when a sign-in lands, and each used to claim this
-   by assignment, so the last one to load won and the others went quiet. Chain instead.
-   loadDash belongs here: Google resolves a moment after the page does, and the outreach
-   numbers were read once, at load, so without this they were never read at all. */
-(function(){
-  var prev=window.wvOnAuth;
-  window.wvOnAuth=function(){
-    if(prev) try{ prev(); }catch(e){}
-    pullShared().then(function(){ render(); });
-    loadDash();
-  };
-})();
-/* AI/Transcribed Tasks writes to the same store from inside its own pane. Without this the
-   board behind it keeps showing what it read at load, so keeping a task or making it a
-   priority looked like it had done nothing. */
-window.wvBoardRefresh=function(){ return pullShared().then(function(){ render(); }); };
+/* Start-up: the first read of the board, the note index for search, and folding the plan. */
 /* There is no intake file here. The transcripts lane is built by the server from the repo
    and arrives with the tasks, so one read brings everything, and only after sign-in. */
 pullShared().then(function(){ render(); });

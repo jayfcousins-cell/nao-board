@@ -3,8 +3,7 @@
    Sign in once and every page on
    this site can write. Without it the board still works, but only for you, and it says so. */
 var SHARED = {on:false, actor:'', err:''};
-function regKey(){ return (typeof WV!=='undefined' && WV.key) || ''; }
-function signedIn(){ return typeof wvIn==='function' && wvIn(); }
+function signedIn(){ return wvIn(); }
 var LAST={tasks:{}, phases:{}};
 function sig(o){ try{ return JSON.stringify(o); }catch(e){ return ''; } }
 
@@ -113,12 +112,10 @@ function pullShared(){
       if(!j || j.error){
         SHARED.on=false; SHARED.err=(j&&j.error)||'sign-in not accepted';
         TASKS=[]; INTAKE=[];
-        naoGate(WV.weave&&WV.weave.fast ? 'Checking your sign-in, one moment.' : res.status===403
-          ? (WV.user ? 'Signed in as <b>'+esc(WV.user.email||'')+'</b>, which is not on the NAO team list. '+
-            'Sign in with the account the team knows you by, or ask Jay to add this one.'
-            : 'That key was not accepted. Sign in with Google instead.')
-          : '<span class="warn">The board did not answer: '+esc(SHARED.err)+'</span>');
-        var gb=document.getElementById('gatesignin'); if(gb && WV.user) gb.textContent='Sign out and try another account';
+        /* Refused (a token GitHub no longer accepts, or no access to the data repo): say why, and
+           offer the GitHub sign-in again rather than leaving a dead end. */
+        if(window.wvSignIn) wvSignIn();
+        naoGate('<span class="warn">The board could not be opened: '+esc(SHARED.err)+'</span>');
         paintShared(); return;
       }
       SHARED.on=true; SHARED.actor=j.actor||''; SHARED.err='';

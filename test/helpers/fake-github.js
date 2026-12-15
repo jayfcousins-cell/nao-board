@@ -18,6 +18,7 @@ function fakeGitHub(dataDir, opts) {
   };
   function handle(req, res, p, body) {
     log.push(req.method + ' ' + p);
+    if (opts.refuse) return send(res, 401, { message: 'Bad credentials' });   // a token GitHub no longer accepts
     if (p === '/user') return send(res, 200, { login: opts.login || 'QBFrank' });
     const m = p.match(/^\/repos\/([^/]+\/[^/]+)(\/.*)?$/);
     if (!m) return send(res, 404, { message: 'Not Found' });

@@ -121,7 +121,7 @@
   });
   /* The sign-in is restored a moment after the page opens. A tab opened in that moment waits
      for it (up to half a minute) instead of saying "not signed in". */
-  function signedIn(){ return !!(WV.weave||WV.user||WV.key); }
+  function signedIn(){ return wvIn(); }
   function whenSignedIn(){
     return new Promise(function(ok,no){ var n=0; (function wait(){
       if(signedIn()) return ok(); if(++n>60) return no(new Error('the sign-in did not come back'));
