@@ -1,0 +1,11 @@
+{
+  "name": "nao-board",
+  "private": true,
+  "description": "The NAO team's task board. Runs entirely on GitHub: see README.md.",
+  "license": "AGPL-3.0-only",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "preview": "node test/serve.js"
+  }
+}
