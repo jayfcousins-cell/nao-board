@@ -4152,12 +4152,12 @@ var planShut=false; try{ planShut=!!localStorage.getItem('nao.plan.shut.v1'); }c
         (r.mine?'<div class="tr-recmine">'+
           '<label><input type="checkbox" data-recset="hold" data-rid="'+esc(r.id)+'"'+(r.hold?' checked':'')+'> Hold new calls so only I see them first</label>'+
           '<label><input type="checkbox" data-recset="repoCopy" data-rid="'+esc(r.id)+'"'+(r.repoCopy?' checked':'')+'> Copy calls into the repo</label>'+
-          (r.provider==='fireflies'?'<button type="button" class="tr-d" data-rechook="'+esc(r.id)+'">Show the Fireflies address again</button>':'')+
+          
           '<button type="button" class="tr-d" data-recoff="'+esc(r.id)+'">Disconnect</button></div>':'')+'</li>'; }).join('');
     return '<details class="tr-rec"'+(RECOPEN?' open':'')+'><summary>Bring calls in straight from your recorder'+
       (RECORDERS.length?' ('+RECORDERS.length+' connected)':'')+'</summary>'+
       '<p class="tr-sub">Connect your Fathom or Fireflies and every NAO call you record shows up here with its summary and tasks, '+
-      'a few minutes after the call ends. Only calls with at least two people from the NAO team, or a NAO word in the title, '+
+      'within half an hour of the call ending. Only calls with at least two people from the NAO team, or a NAO word in the title, '+
       'are brought in; anything else is left alone and nothing about it is kept. If two of us record the same call, it shows once.</p>'+
       (rows?'<ul class="tr-reclist">'+rows+'</ul>':'')+
       '<div class="tr-recform"><select class="rec-p" aria-label="recorder"><option value="fathom">Fathom</option><option value="fireflies">Fireflies</option></select>'+
@@ -4300,7 +4300,7 @@ var planShut=false; try{ planShut=!!localStorage.getItem('nao.plan.shut.v1'); }c
       else { body.op='release'; body.id=rb.getAttribute('data-recrelease'); }
       post(body).then(function(j){
         if(!j){ rb.disabled=false; rb.textContent=was2; RECSAID='Not done: '+esc(SHARED.err||'no answer'); paint(); return; }
-        RECSAID = j.hook ? hookSaid(j) : body.op==='connect' ? '<p>Connected. Your next NAO call will show up here a few minutes after it ends.</p>' : '';
+        RECSAID = j.hook ? hookSaid(j) : body.op==='connect' ? '<p>Connected. Your next NAO call will show up here within half an hour of it ending.</p>' : '';
         return refresh();
       });
       return;

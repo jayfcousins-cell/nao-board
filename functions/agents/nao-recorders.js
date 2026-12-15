@@ -321,4 +321,6 @@ async function sweep(db) {
 }
 
 module.exports = { init, webhook, action, forBoard, sweep, vsRepo, sameRecording, likeTitles, teamOf, fromFathom,
-  fathomSigned, firefliesSigned, seal, open };
+  fathomSigned, firefliesSigned, seal, open,
+  // for the GitHub worker (worker/run.js), which asks the recorders instead of waiting for them
+  arrive, readCall, fathom, fireflies, fromFireflies };

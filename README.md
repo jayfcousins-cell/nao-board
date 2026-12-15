@@ -6,39 +6,64 @@ view, Kanban and Gantt views).
 
 **Open it:** https://jayfcousins-cell.github.io/nao-board/
 
-## It needs nobody's server
+## Everything runs on GitHub
 
-The page runs on GitHub's free hosting, and the tasks sit in a plain file (`board.json`) in a
-**separate private repo**. Each person signs in with their own GitHub token; the board reads that
-file and saves every change back as a commit. So:
+No Firebase, no Canopy, no Google. Two repos and GitHub's own scheduled jobs:
 
-- Who can see and change the board is simply who has access to the data repo.
-- The history of the data repo is the history of the board: who changed what, and when.
-- No Canopy, no Weave sign-in, no Google, no keys belonging to anyone but the person using it.
+- **The page** runs on GitHub's free hosting (this repo, `public/nao/board/`).
+- **The data** sits in a separate **private** repo, `jayfcousins-cell/nao-board-data`. Each person
+  signs in with their own GitHub token; every change they make is saved there as a commit. Who can
+  see and change the board is simply who has access to that repo, and its history is the board's history.
+- **The worker** (`worker/run.js`, run by `.github/workflows/worker.yml`) is the board's old server,
+  run by GitHub every half hour. It reads the team's repo (treedeerheart/NAO_Shared: "0.5 Action
+  Items.md", transcripts, every note), reads new transcripts with AI, asks connected Fathom and
+  Fireflies recorders for new calls, writes out recordings dropped into the data repo's `audio/`
+  folder (Groq), and builds the note search and "Flagged for you". "Harvest it now" and connecting a
+  recorder start it at once.
 
-This copy reads `jayfcousins-cell/nao-board-data` (private, for the NAO team).
+### The keys
+
+The worker's keys sit in this repo's **Settings > Secrets and variables > Actions**. GitHub uses them
+for the worker and never shows them to anyone, the repo's owner included:
+
+| Secret | What for |
+|---|---|
+| `NAO_GH_TOKEN` | reading NAO_Shared and writing to the data repo |
+| `OPENROUTER_KEY` | the AI that reads transcripts and calls |
+| `GROQ_KEY` | writing out dropped recordings |
+| `BOARD_PRIVATE_KEY` | opening recorder keys people paste on the board (they are locked in the browser with the matching public key in `config.js`) |
+
+Jay lends his OpenRouter and Groq keys while Simon works on the board. To stop lending, delete the
+secret there; to use your own, replace it there. A missing key just switches that part off.
+
+### Recorders
+
+On the board: Transcripts > connect your recorder, paste your Fathom or Fireflies key. It is locked
+in your browser before it is saved, so only the worker can open it. No address to paste anywhere:
+the worker asks your recorder every half hour.
+
+### Claude suggestions
+
+`GH_TOKEN=$(gh auth token) node worker/suggest.js "the task" "detail"` adds a task that waits in
+Transcripts under "Suggested by Claude" until somebody on the team says it is a task.
 
 ## Start your own
 
-1. Fork this repo.
-2. Make a **private** repo for your data and put a copy of `board.example.json` in it, named `board.json`.
-3. In your fork, change `public/nao/board/config.js`: `data` to your data repo, and `people` to
-   your team's GitHub names and the names to show.
-4. In your fork, Settings > Pages > Source: GitHub Actions. Your board goes live at
-   `https://<you>.github.io/<fork name>/`.
-5. Invite your team to the data repo. They open the board and sign in with a GitHub token.
+1. Fork this repo, and make a **private** data repo with `board.example.json` copied in as `board.json`.
+2. In your fork, change `public/nao/board/config.js`: `data`, `code`, and `people` (your team's GitHub names).
+3. Make a new lock key: `node -e "const k=require('crypto').generateKeyPairSync('rsa',{modulusLength:3072,publicKeyEncoding:{type:'spki',format:'der'},privateKeyEncoding:{type:'pkcs8',format:'pem'}});console.log(k.publicKey.toString('base64'));require('fs').writeFileSync('board.pem',k.privateKey)"`.
+   Put the printed line in `config.js` as `lockKey`, then `gh secret set BOARD_PRIVATE_KEY < board.pem` and delete `board.pem`.
+4. Add the other secrets above (`gh secret set NAME`). Change the data repo and team repo names in `.github/workflows/worker.yml` and `functions/agents/nao-board-store.js` (`REPO`).
+5. Settings > Pages > Source: GitHub Actions. Your board goes live at `https://<you>.github.io/<fork name>/`.
+6. Invite your team to the data repo.
 
 ## What is here
 
-- `public/nao/board/`: the page (`index.html`, one file), its look (`agnesiv.css`), `config.js`,
-  and `repo-mode.js`, which plays the part the server used to play, inside the browser.
-- `functions/agents/`: the original server side, for anyone who wants to run the board on their
-  own server instead (`mode: 'server'` in config.js). It needs a Firebase project.
-- `test/`: a local preview (`node test/serve.js`, then open http://localhost:8765/nao/board/ and
-  run `localStorage.setItem('nao_board_key','local-test-key')` once in the console) and checks.
-
-Without a server there is no AI reading of calls and no Fathom or Fireflies connection: add those
-as tasks by hand, or run the server side.
+- `public/nao/board/`: the page (`index.html`, one file), its look (`agnesiv.css`), `config.js`, and
+  `repo-mode.js`, which plays the server's part inside the browser.
+- `worker/`: the half-hourly worker, its stand-in database (`store.js`), and `suggest.js`.
+- `functions/agents/`: the board's original server code. The worker runs it as it is.
+- `test/`: a local preview and checks.
 
 ## Licence
 
